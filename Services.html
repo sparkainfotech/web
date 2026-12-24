@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — SPARKA INFOTECH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C0E16',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#0C0E16',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'nav-scroll': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'nav-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'nav-scroll': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(225, 226, 237, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(225, 226, 237, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased selection:bg-electric-blue selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ===================================================================
+       SHARED NAVIGATION BAR (Services Active)
+       =================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-nav-scroll ease-nav-scroll bg-transparent text-dark-on-surface border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="HomePage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-blue rounded-sm">
+        <span class="w-8 h-8 rounded bg-electric-blue flex items-center justify-center text-light-on-primary" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 17L10 11L4 5"></path>
+            <path d="M12 19H20"></path>
+          </svg>
+        </span>
+        <span class="font-display text-headline-sm tracking-tight" data-design-text-token="headline-sm">SPARKA INFOTECH</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="HomePage.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Home</a>
+        <a href="Solutions.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Solutions</a>
+        <a href="Services.html" aria-current="page" class="nav-link font-label text-label-md opacity-100 border-b-2 border-electric-blue pb-1">Services</a>
+        <a href="AboutUs.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">About Us</a>
+        <a href="Contact.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="Contact.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-electric-blue text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue">
+          <span data-design-text-token="label-md">Let&#39;s Talk</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant text-current transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-light-surface-container-lowest text-light-on-surface border-b border-light-outline-variant px-page-margin py-gutter-lg">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+        <a href="HomePage.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Home</a>
+        <a href="Solutions.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Solutions</a>
+        <a href="Services.html" aria-current="page" class="mobile-nav-link font-label text-label-lg text-light-primary py-2 border-b border-light-outline-variant">Services</a>
+        <a href="AboutUs.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">About Us</a>
+        <a href="Contact.html" class="mobile-nav-link font-label text-label-lg py-2">Contact</a>
+        <a href="Contact.html" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span>Let&#39;s Talk</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         SUB-HERO
+         =================================================================== -->
+    <section class="relative bg-dark-background text-dark-on-surface pt-36 pb-20 overflow-hidden">
+      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-page-margin">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <p class="font-mono text-mono-md text-dark-primary">CAPABILITIES</p>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-dark-on-surface text-balance">
+            Full-Cycle Engineering &amp; Design.
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+            From legacy system modernization to ground-up desktop and web platforms, our engineering team handles architecture, interface design, and deployment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES ARCHITECTURAL LIST
+         =================================================================== -->
+    <section class="bg-light-background text-light-on-background py-20 lg:py-section border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <p class="font-mono text-mono-md text-light-primary mb-3">WHAT WE DELIVER</p>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface mb-4 text-balance">
+              Six Disciplines Under One Roof.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant mb-8 text-pretty">
+              No handoffs between disconnected agencies. One dedicated team designs, architects, tests, and ships your entire software stack.
+            </p>
+            <a href="Contact.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+              <span>Discuss Your Requirements</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-primary">01</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Custom Software Development</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  End-to-end architecture and engineering of proprietary business software tailored to your operational logic.
+                </p>
+              </div>
+              <span class="shrink-0 self-start px-2.5 py-1 rounded bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">CORE SYSTEMS</span>
+            </div>
+
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-primary">02</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Website Development</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  High-performance corporate websites and product platforms built for clarity, speed, and technical credibility.
+                </p>
+              </div>
+              <span class="shrink-0 self-start px-2.5 py-1 rounded bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">WEB PRESENCE</span>
+            </div>
+
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-primary">03</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Desktop Application Development</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Responsive native applications for Windows and macOS with local database speed and hardware integration.
+                </p>
+              </div>
+              <span class="shrink-0 self-start px-2.5 py-1 rounded bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">NATIVE CLIENTS</span>
+            </div>
+
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-primary">04</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Business Process Automation</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Eliminate manual bottlenecks by connecting billing, inventory, notifications, and reporting into automated pipelines.
+                </p>
+              </div>
+              <span class="shrink-0 self-start px-2.5 py-1 rounded bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">WORKFLOWS</span>
+            </div>
+
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-primary">05</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">UI/UX Design</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Clean, distraction-free interfaces and design systems engineered so staff can complete complex tasks with minimal training.
+                </p>
+              </div>
+              <span class="shrink-0 self-start px-2.5 py-1 rounded bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">PRODUCT DESIGN</span>
+            </div>
+
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-primary">06</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Software Modernization</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Migrate aging spreadsheets and legacy desktop tools into secure, maintainable, and fast modern architectures.
+                </p>
+              </div>
+              <span class="shrink-0 self-start px-2.5 py-1 rounded bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">MIGRATION</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         HOW WE WORK (Interactive 4-Step Timeline)
+         =================================================================== -->
+    <section id="process" class="bg-light-surface-container-low text-light-on-surface py-20 lg:py-section">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-14">
+          <p class="font-mono text-mono-md text-light-primary mb-3">HOW WE WORK</p>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            A Disciplined Path From Brief to Production.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md mb-8" role="tablist" aria-label="Engineering process steps">
+          <button type="button" role="tab" aria-selected="true" data-step="1" onclick="selectProcessStep(1)" class="process-tab text-left p-gutter-lg rounded-lg border-2 border-light-primary bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="block font-mono text-mono-md text-light-primary mb-2 tabular-nums">01</span>
+            <span class="block font-headline text-headline-sm text-light-on-surface">Understand your business.</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-step="2" onclick="selectProcessStep(2)" class="process-tab text-left p-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change">
+            <span class="block font-mono text-mono-md text-light-on-surface-variant mb-2 tabular-nums">02</span>
+            <span class="block font-headline text-headline-sm text-light-on-surface">Design your solution.</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-step="3" onclick="selectProcessStep(3)" class="process-tab text-left p-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change">
+            <span class="block font-mono text-mono-md text-light-on-surface-variant mb-2 tabular-nums">03</span>
+            <span class="block font-headline text-headline-sm text-light-on-surface">Develop and test.</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-step="4" onclick="selectProcessStep(4)" class="process-tab text-left p-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change">
+            <span class="block font-mono text-mono-md text-light-on-surface-variant mb-2 tabular-nums">04</span>
+            <span class="block font-headline text-headline-sm text-light-on-surface">Deliver and support.</span>
+          </button>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7">
+              <span id="step-badge" class="inline-block font-mono text-mono-sm text-light-primary mb-2">PHASE 01 · DISCOVERY &amp; AUDIT</span>
+              <h3 id="step-title" class="font-headline text-headline-md text-light-on-surface mb-3">Understand your business.</h3>
+              <p id="step-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                We map your current operational bottlenecks, spreadsheet dependencies, user roles, and data flows so the software solves the right problems from day one.
+              </p>
+            </div>
+            <div class="lg:col-span-5 bg-light-surface-container-low rounded border border-light-outline-variant p-gutter-lg">
+              <span class="block font-mono text-mono-sm text-light-on-surface-variant mb-3">PHASE DELIVERABLES</span>
+              <ul id="step-deliverables" class="space-y-2 font-body text-body-md text-light-on-surface">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-label-lg" aria-hidden="true">check_circle</span>Workflow &amp; role mapping</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-label-lg" aria-hidden="true">check_circle</span>Technical scope &amp; fixed milestone plan</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-label-lg" aria-hidden="true">check_circle</span>Data migration assessment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FINAL CTA
+         =================================================================== -->
+    <section class="bg-dark-background text-dark-on-surface py-20 lg:py-24 border-b border-dark-outline-variant">
+      <div class="max-w-4xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+        <p class="font-mono text-mono-md text-dark-primary">START YOUR PROJECT</p>
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+          Your Business Deserves Better Software.
+        </h2>
+        <p class="font-body text-body-lg text-dark-on-surface-variant max-w-xl text-pretty">
+          Tell us what you need. We&#39;ll build a solution around the way you work.
+        </p>
+        <a href="Contact.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-electric-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary">
+          <span>Start Your Project</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       SHARED FOOTER
+       =================================================================== -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface py-16">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-12 border-b border-dark-outline-variant">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <a href="HomePage.html" class="inline-flex items-center gap-gutter-sm self-start">
+            <span class="w-7 h-7 rounded bg-electric-blue flex items-center justify-center text-light-on-primary" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M4 17L10 11L4 5"></path>
+                <path d="M12 19H20"></path>
+              </svg>
+            </span>
+            <span class="font-display text-headline-sm text-dark-on-surface">SPARKA INFOTECH</span>
+          </a>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-sm text-pretty">
+            Custom business management software, desktop applications, and automated operational systems engineered around the way your company works.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">NAVIGATION</h3>
+          <a href="HomePage.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Home</a>
+          <a href="Solutions.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Solutions</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Services</a>
+          <a href="AboutUs.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">About Us</a>
+          <a href="Contact.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Contact</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">SERVICES</h3>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Custom Software Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Website Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Desktop Application Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Business Process Automation</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">UI/UX Design &amp; Modernization</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">CONTACT</h3>
+          <p class="font-body text-body-md text-dark-on-surface">hello@sparkainfotech.com</p>
+          <p class="font-body text-body-md text-dark-on-surface-variant tabular-nums">+1 (555) 014-8920</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Mon–Fri · 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-dark-on-surface-variant">© 2026 SPARKA INFOTECH. All rights reserved.</p>
+        <p class="font-mono text-mono-sm text-dark-on-surface-variant">CUSTOM BUSINESS SOFTWARE &amp; DIGITAL SOLUTIONS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+
+      function updateHeaderOnScroll() {
+        if (window.scrollY > 40) {
+          header.classList.remove('bg-transparent', 'text-dark-on-surface', 'border-transparent');
+          header.classList.add('bg-light-surface-container-lowest/95', 'backdrop-blur-md', 'text-light-on-surface', 'border-light-outline-variant');
+        } else {
+          header.classList.add('bg-transparent', 'text-dark-on-surface', 'border-transparent');
+          header.classList.remove('bg-light-surface-container-lowest/95', 'backdrop-blur-md', 'text-light-on-surface', 'border-light-outline-variant');
+        }
+      }
+
+      window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+      updateHeaderOnScroll();
+
+      mobileBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.hasAttribute('hidden');
+        if (isHidden) {
+          mobileMenu.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          mobileIcon.textContent = 'close';
+        } else {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        }
+      });
+    })();
+
+    var processSteps = {
+      1: {
+        badge: 'PHASE 01 · DISCOVERY & AUDIT',
+        title: 'Understand your business.',
+        desc: 'We map your current operational bottlenecks, spreadsheet dependencies, user roles, and data flows so the software solves the right problems from day one.',
+        items: ['Workflow & role mapping', 'Technical scope & fixed milestone plan', 'Data migration assessment']
+      },
+      2: {
+        badge: 'PHASE 02 · ARCHITECTURE & UI/UX',
+        title: 'Design your solution.',
+        desc: 'We architect the database schema and design interactive screen prototypes so your team can validate every workflow before engineering begins.',
+        items: ['Interactive interface prototypes', 'Database & API architecture blueprint', 'Security & role-permission specification']
+      },
+      3: {
+        badge: 'PHASE 03 · ENGINEERING & QA',
+        title: 'Develop and test.',
+        desc: 'Our engineers build your software in structured milestones with automated validation, real-data staging reviews, and performance stress testing.',
+        items: ['Clean, modular application code', 'Staging environment walkthroughs', 'End-to-end operational & load testing']
+      },
+      4: {
+        badge: 'PHASE 04 · LAUNCH & LONGEVITY',
+        title: 'Deliver and support.',
+        desc: 'We deploy to your servers or workstations, migrate your historical records, train your staff, and provide dependable ongoing support.',
+        items: ['Zero-downtime production rollout', 'Team onboarding & documentation', 'Optional ongoing support & enhancements']
+      }
+    };
+
+    function selectProcessStep(stepNum) {
+      var data = processSteps[stepNum];
+      if (!data) return;
+
+      document.querySelectorAll('.process-tab').forEach(function (tab) {
+        var isTarget = Number(tab.getAttribute('data-step')) === stepNum;
+        tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        var numSpan = tab.querySelector('span');
+        if (isTarget) {
+          tab.classList.remove('border', 'border-light-outline-variant');
+          tab.classList.add('border-2', 'border-light-primary');
+          numSpan.classList.remove('text-light-on-surface-variant');
+          numSpan.classList.add('text-light-primary');
+        } else {
+          tab.classList.remove('border-2', 'border-light-primary');
+          tab.classList.add('border', 'border-light-outline-variant');
+          numSpan.classList.remove('text-light-primary');
+          numSpan.classList.add('text-light-on-surface-variant');
+        }
+      });
+
+      document.getElementById('step-badge').textContent = data.badge;
+      document.getElementById('step-title').textContent = data.title;
+      document.getElementById('step-desc').textContent = data.desc;
+
+      var list = document.getElementById('step-deliverables');
+      list.innerHTML = data.items.map(function (item) {
+        return '<li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-label-lg" aria-hidden="true">check_circle</span>' + item + '</li>';
+      }).join('');
+    }
+  </script>
+
+
+</body></html>

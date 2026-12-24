@@ -1,0 +1,779 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions — SPARKA INFOTECH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C0E16',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#0C0E16',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'nav-scroll': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'nav-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'nav-scroll': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(225, 226, 237, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(225, 226, 237, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased selection:bg-electric-blue selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ===================================================================
+       SHARED NAVIGATION BAR (Solutions Active)
+       =================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-nav-scroll ease-nav-scroll bg-transparent text-dark-on-surface border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="HomePage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-blue rounded-sm">
+        <span class="w-8 h-8 rounded bg-electric-blue flex items-center justify-center text-light-on-primary" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 17L10 11L4 5"></path>
+            <path d="M12 19H20"></path>
+          </svg>
+        </span>
+        <span class="font-display text-headline-sm tracking-tight" data-design-text-token="headline-sm">SPARKA INFOTECH</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="HomePage.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Home</a>
+        <a href="Solutions.html" aria-current="page" class="nav-link font-label text-label-md opacity-100 border-b-2 border-electric-blue pb-1">Solutions</a>
+        <a href="Services.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Services</a>
+        <a href="AboutUs.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">About Us</a>
+        <a href="Contact.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="Contact.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-electric-blue text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue">
+          <span data-design-text-token="label-md">Let&#39;s Talk</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant text-current transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-light-surface-container-lowest text-light-on-surface border-b border-light-outline-variant px-page-margin py-gutter-lg">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+        <a href="HomePage.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Home</a>
+        <a href="Solutions.html" aria-current="page" class="mobile-nav-link font-label text-label-lg text-light-primary py-2 border-b border-light-outline-variant">Solutions</a>
+        <a href="Services.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Services</a>
+        <a href="AboutUs.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">About Us</a>
+        <a href="Contact.html" class="mobile-nav-link font-label text-label-lg py-2">Contact</a>
+        <a href="Contact.html" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span>Let&#39;s Talk</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         SUB-HERO (Dark Architectural Header)
+         =================================================================== -->
+    <section class="relative bg-dark-background text-dark-on-surface pt-36 pb-20 overflow-hidden">
+      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-page-margin">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <p class="font-mono text-mono-md text-dark-primary" data-design-text-token="mono-md">SOLUTIONS</p>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-dark-on-surface text-balance" data-design-text-token="display-xl">
+            Built Around Your Business.
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Off-the-shelf software forces your team into rigid workarounds. We engineer dedicated systems tailored to your exact operational rules.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6 SOLUTION CARDS
+         =================================================================== -->
+    <section class="bg-light-background text-light-on-background py-20 lg:py-section border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">ACCESS MATRIX</span>
+                  <span class="material-symbols-outlined text-light-primary text-label-lg" aria-hidden="true">admin_panel_settings</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="px-2 py-1.5 rounded-sm bg-light-surface-container text-center font-mono text-mono-sm text-light-on-surface">Admin</div>
+                  <div class="px-2 py-1.5 rounded-sm bg-light-primary text-center font-mono text-mono-sm text-light-on-primary">Ops</div>
+                  <div class="px-2 py-1.5 rounded-sm bg-light-surface-container text-center font-mono text-mono-sm text-light-on-surface">Audit</div>
+                </div>
+              </div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Custom Management Software</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Centralize departments, user permissions, and internal reporting in one cohesive platform built around your hierarchy.
+              </p>
+            </div>
+            <footer>
+              <button type="button" onclick="openSolutionModal(&#39;Custom Management Software&#39;, &#39;Centralized operational portals with custom role-based access control, multi-step approval workflows, and real-time executive reporting.&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+                <span>Explore solution</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">WAREHOUSE A · SKU</span>
+                  <span class="font-mono text-mono-sm text-success tabular-nums">98.4%</span>
+                </div>
+                <div class="flex items-end gap-1.5 h-8">
+                  <div class="flex-1 bg-light-surface-container-highest h-4 rounded-sm"></div>
+                  <div class="flex-1 bg-light-surface-container-highest h-6 rounded-sm"></div>
+                  <div class="flex-1 bg-electric-blue h-8 rounded-sm"></div>
+                  <div class="flex-1 bg-light-primary h-7 rounded-sm"></div>
+                  <div class="flex-1 bg-light-surface-container-highest h-5 rounded-sm"></div>
+                  <div class="flex-1 bg-electric-blue h-6 rounded-sm"></div>
+                </div>
+              </div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Inventory &amp; Stock Management</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Track stock movement across warehouses, automate low-stock reorder alerts, and eliminate manual spreadsheet reconciliation.
+              </p>
+            </div>
+            <footer>
+              <button type="button" onclick="openSolutionModal(&#39;Inventory &amp; Stock Management&#39;, &#39;Real-time multi-location stock ledgers, barcode/QR scanning workflows, batch expiry tracking, and automated supplier purchase orders.&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+                <span>Explore solution</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">INV #4081</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-success">Paid</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Tax &amp; Ledger Sync</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$14,250.00</span>
+                </div>
+              </div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Billing &amp; Business Management</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Automate invoicing, tax calculations, payment tracking, and client ledgers with zero reconciliation errors.
+              </p>
+            </div>
+            <footer>
+              <button type="button" onclick="openSolutionModal(&#39;Billing &amp; Business Management&#39;, &#39;End-to-end invoicing, automated tax compliance, recurring billing schedules, credit notes, and financial ledger exports.&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+                <span>Explore solution</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                    <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                    <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">OFFLINE READY</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface">Local DB Engine</span>
+                  <span class="font-mono text-mono-sm text-light-primary">Win · macOS</span>
+                </div>
+              </div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Desktop Applications</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Fast, keyboard-driven native desktop software for counters, warehouses, and environments requiring offline reliability.
+              </p>
+            </div>
+            <footer>
+              <button type="button" onclick="openSolutionModal(&#39;Desktop Applications&#39;, &#39;High-speed native Windows and macOS applications with local-first storage, hardware peripheral integration, and background cloud sync.&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+                <span>Explore solution</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-1 rounded-sm bg-light-surface-container font-mono text-mono-sm text-light-on-surface">Order</span>
+                  <span class="flex-1 h-px bg-light-primary"></span>
+                  <span class="px-2 py-1 rounded-sm bg-light-primary/10 font-mono text-mono-sm text-light-primary">Stock</span>
+                  <span class="flex-1 h-px bg-light-primary"></span>
+                  <span class="px-2 py-1 rounded-sm bg-light-surface-container font-mono text-mono-sm text-light-on-surface">Invoice</span>
+                </div>
+              </div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Business Automation</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Connect disconnected tools and eliminate repetitive manual entry across sales, inventory, and accounting pipelines.
+              </p>
+            </div>
+            <footer>
+              <button type="button" onclick="openSolutionModal(&#39;Business Automation&#39;, &#39;Automated data pipelines, scheduled report generation, webhook integrations, and event-driven operational triggers.&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+                <span>Explore solution</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-mono-sm text-light-primary">HTTPS · TLS 1.3</span>
+                  <span class="material-symbols-outlined text-light-on-surface-variant text-label-lg" aria-hidden="true">cloud_done</span>
+                </div>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate">portal.yourcompany.com/ops</p>
+              </div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Custom Web Applications</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Secure, browser-based client portals, vendor dashboards, and internal tools accessible from any location or device.
+              </p>
+            </div>
+            <footer>
+              <button type="button" onclick="openSolutionModal(&#39;Custom Web Applications&#39;, &#39;Responsive cloud-hosted web applications, customer and vendor self-service portals, and high-throughput API backends.&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+                <span>Explore solution</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURED WORK / PORTFOLIO MOCKUPS
+         =================================================================== -->
+    <section id="work" class="bg-light-surface-container-low text-light-on-surface py-20 lg:py-section">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-12">
+          <div class="max-w-2xl">
+            <p class="font-mono text-mono-md text-light-primary mb-3">FEATURED WORK</p>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Interfaces Engineered for Daily Operations.
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter software mockups">
+            <button type="button" onclick="filterPortfolio(&#39;all&#39;)" data-filter="all" class="portfolio-filter px-3.5 py-2 rounded font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">All Systems</button>
+            <button type="button" onclick="filterPortfolio(&#39;inventory&#39;)" data-filter="inventory" class="portfolio-filter px-3.5 py-2 rounded font-label text-label-md bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Inventory</button>
+            <button type="button" onclick="filterPortfolio(&#39;dashboard&#39;)" data-filter="dashboard" class="portfolio-filter px-3.5 py-2 rounded font-label text-label-md bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Operations</button>
+            <button type="button" onclick="filterPortfolio(&#39;billing&#39;)" data-filter="billing" class="portfolio-filter px-3.5 py-2 rounded font-label text-label-md bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Billing</button>
+            <button type="button" onclick="filterPortfolio(&#39;desktop&#39;)" data-filter="desktop" class="portfolio-filter px-3.5 py-2 rounded font-label text-label-md bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Desktop</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <article data-category="inventory" class="portfolio-card rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col">
+            <div class="p-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-md mb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary">MODULE · INVENTORY CONTROL</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Multi-Warehouse Stock &amp; Reorder Ledger</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-success">LIVE SYNC</span>
+              </div>
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+                  <div class="p-2.5 rounded min-w-0 bg-light-surface-container-lowest border border-light-outline-variant">
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant">TOTAL SKUS</span>
+                    <span class="font-headline text-headline-sm text-light-on-surface tabular-nums">2,418</span>
+                  </div>
+                  <div class="p-2.5 rounded min-w-0 bg-light-surface-container-lowest border border-light-outline-variant">
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant">LOW STOCK</span>
+                    <span class="font-headline text-headline-sm text-warning tabular-nums">14</span>
+                  </div>
+                  <div class="p-2.5 rounded min-w-0 bg-light-surface-container-lowest border border-light-outline-variant">
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant">DISPATCHED</span>
+                    <span class="font-headline text-headline-sm text-light-primary tabular-nums">386</span>
+                  </div>
+                </div>
+                <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant text-body-sm">
+                  <div class="px-3 py-2.5 flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface">Steel Enclosure M4</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">640</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-success">Optimal</span>
+                  </div>
+                  <div class="px-3 py-2.5 flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface">Optical Sensor S2</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">28</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-warning">Reorder</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Designed for high-volume distributors to monitor stock velocity, batch transfers, and automated supplier purchase triggers in real time.
+              </p>
+            </div>
+          </article>
+
+          <article data-category="dashboard" class="portfolio-card rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col">
+            <div class="p-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-md mb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary">MODULE · OPERATIONS SUITE</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Executive Operations &amp; Fulfillment Hub</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-primary">Q4 CYCLE</span>
+              </div>
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-label text-label-sm text-light-on-surface">Weekly Order Throughput</span>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums">+18.4% vs prior</span>
+                </div>
+                <div class="grid grid-cols-7 gap-2 items-end h-20 p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant mb-3">
+                  <div class="bg-light-surface-container-highest h-8 rounded-sm"></div>
+                  <div class="bg-light-surface-container-highest h-12 rounded-sm"></div>
+                  <div class="bg-light-primary h-14 rounded-sm"></div>
+                  <div class="bg-light-surface-container-highest h-10 rounded-sm"></div>
+                  <div class="bg-electric-blue h-16 rounded-sm"></div>
+                  <div class="bg-light-primary h-12 rounded-sm"></div>
+                  <div class="bg-electric-blue h-full rounded-sm"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Open Approvals</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">09</span>
+                  </div>
+                  <div class="p-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">On-Time SLA</span>
+                    <span class="font-mono text-mono-md text-success tabular-nums">99.1%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Consolidates departmental KPIs, pending approvals, and fulfillment SLAs into a single decision-ready command center.
+              </p>
+            </div>
+          </article>
+
+          <article data-category="billing" class="portfolio-card rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col">
+            <div class="p-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-md mb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary">MODULE · BILLING ENGINE</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Automated Invoicing &amp; Tax Reconciliation</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">AUTO-LEDGER</span>
+              </div>
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+                <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+                  <div class="p-3 flex items-center justify-between">
+                    <div>
+                      <span class="block font-mono text-mono-sm text-light-on-surface tabular-nums">INV-2026-1094</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Net-30 · Tax Verified</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="block font-mono text-mono-md text-light-on-surface tabular-nums">$8,420.00</span>
+                      <span class="font-label text-label-sm text-success">Settled</span>
+                    </div>
+                  </div>
+                  <div class="p-3 flex items-center justify-between">
+                    <div>
+                      <span class="block font-mono text-mono-sm text-light-on-surface tabular-nums">INV-2026-1095</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Recurring · Milestone 02</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="block font-mono text-mono-md text-light-on-surface tabular-nums">$12,900.00</span>
+                      <span class="font-label text-label-sm text-light-primary">Scheduled</span>
+                    </div>
+                  </div>
+                  <div class="p-3 bg-light-surface-container-low flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Monthly Cleared Volume</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$184,320.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Eliminates manual invoice drafting with automated tax rules, payment reminders, and instant ledger reconciliation.
+              </p>
+            </div>
+          </article>
+
+          <article data-category="desktop" class="portfolio-card rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col">
+            <div class="p-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-md mb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary">MODULE · DESKTOP CLIENT</span>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Offline-First Counter &amp; Dispatch Terminal</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-success">LOCAL DB</span>
+              </div>
+              <div class="rounded border border-light-outline-variant bg-dark-background text-dark-on-surface p-gutter-md">
+                <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-dark-outline-variant">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-surface-bright"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-surface-bright"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-surface-bright"></span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant">SPARKA DESKTOP v2.4</span>
+                </div>
+                <div class="grid grid-cols-12 gap-3">
+                  <div class="col-span-4 rounded bg-dark-surface-container p-2.5 space-y-1.5 font-mono text-mono-sm text-dark-on-surface-variant">
+                    <div class="text-dark-primary">F1 · New Bill</div>
+                    <div>F2 · Stock Lookup</div>
+                    <div>F3 · Return</div>
+                    <div>F4 · Sync Queue</div>
+                  </div>
+                  <div class="col-span-8 rounded bg-dark-surface-container p-2.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-label text-label-sm text-dark-on-surface">Active Counter #03</span>
+                      <span class="font-mono text-mono-sm text-dark-primary tabular-nums">0ms lag</span>
+                    </div>
+                    <div class="text-body-sm text-dark-on-surface-variant">Barcode scanner connected · Thermal receipt printer ready</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Engineered for high-speed keyboard navigation, instant local persistence, and uninterrupted operation even without internet access.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FINAL CTA
+         =================================================================== -->
+    <section class="bg-dark-background text-dark-on-surface py-20 lg:py-24 border-b border-dark-outline-variant">
+      <div class="max-w-4xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+        <p class="font-mono text-mono-md text-dark-primary">START YOUR PROJECT</p>
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+          Your Business Deserves Better Software.
+        </h2>
+        <p class="font-body text-body-lg text-dark-on-surface-variant max-w-xl text-pretty">
+          Tell us what you need. We&#39;ll build a solution around the way you work.
+        </p>
+        <a href="Contact.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-electric-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary">
+          <span>Start Your Project</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       SHARED FOOTER
+       =================================================================== -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface py-16">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-12 border-b border-dark-outline-variant">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <a href="HomePage.html" class="inline-flex items-center gap-gutter-sm self-start">
+            <span class="w-7 h-7 rounded bg-electric-blue flex items-center justify-center text-light-on-primary" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M4 17L10 11L4 5"></path>
+                <path d="M12 19H20"></path>
+              </svg>
+            </span>
+            <span class="font-display text-headline-sm text-dark-on-surface">SPARKA INFOTECH</span>
+          </a>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-sm text-pretty">
+            Custom business management software, desktop applications, and automated operational systems engineered around the way your company works.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">NAVIGATION</h3>
+          <a href="HomePage.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Home</a>
+          <a href="Solutions.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Solutions</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Services</a>
+          <a href="AboutUs.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">About Us</a>
+          <a href="Contact.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Contact</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">SERVICES</h3>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Custom Software Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Website Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Desktop Application Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Business Process Automation</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">UI/UX Design &amp; Modernization</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">CONTACT</h3>
+          <p class="font-body text-body-md text-dark-on-surface">hello@sparkainfotech.com</p>
+          <p class="font-body text-body-md text-dark-on-surface-variant tabular-nums">+1 (555) 014-8920</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Mon–Fri · 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-dark-on-surface-variant">© 2026 SPARKA INFOTECH. All rights reserved.</p>
+        <p class="font-mono text-mono-sm text-dark-on-surface-variant">CUSTOM BUSINESS SOFTWARE &amp; DIGITAL SOLUTIONS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Solution Detail Modal -->
+  <div id="solution-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-scrim/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-xl shadow-2xl">
+      <div class="flex items-start justify-between gap-gutter-md mb-4">
+        <div>
+          <span class="block font-mono text-mono-sm text-light-primary mb-1">SOLUTION OVERVIEW</span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface">Solution</h3>
+        </div>
+        <button type="button" onclick="closeSolutionModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant mb-6"></p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeSolutionModal()" class="px-gutter-lg py-2.5 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Close</button>
+        <a href="Contact.html" class="px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Request This Solution</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+
+      function updateHeaderOnScroll() {
+        if (window.scrollY > 40) {
+          header.classList.remove('bg-transparent', 'text-dark-on-surface', 'border-transparent');
+          header.classList.add('bg-light-surface-container-lowest/95', 'backdrop-blur-md', 'text-light-on-surface', 'border-light-outline-variant');
+        } else {
+          header.classList.add('bg-transparent', 'text-dark-on-surface', 'border-transparent');
+          header.classList.remove('bg-light-surface-container-lowest/95', 'backdrop-blur-md', 'text-light-on-surface', 'border-light-outline-variant');
+        }
+      }
+
+      window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+      updateHeaderOnScroll();
+
+      mobileBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.hasAttribute('hidden');
+        if (isHidden) {
+          mobileMenu.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          mobileIcon.textContent = 'close';
+        } else {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        }
+      });
+    })();
+
+    function filterPortfolio(category) {
+      document.querySelectorAll('.portfolio-filter').forEach(function (btn) {
+        var active = btn.getAttribute('data-filter') === category;
+        if (active) {
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        } else {
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        }
+      });
+
+      document.querySelectorAll('.portfolio-card').forEach(function (card) {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function openSolutionModal(title, description) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = description;
+      document.getElementById('solution-modal').removeAttribute('hidden');
+    }
+
+    function closeSolutionModal() {
+      document.getElementById('solution-modal').setAttribute('hidden', '');
+    }
+  </script>
+
+
+</body></html>

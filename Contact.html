@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — SPARKA INFOTECH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C0E16',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#0C0E16',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'nav-scroll': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'nav-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'nav-scroll': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(225, 226, 237, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(225, 226, 237, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased selection:bg-electric-blue selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ===================================================================
+       SHARED NAVIGATION BAR (Contact Active)
+       =================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-nav-scroll ease-nav-scroll bg-transparent text-dark-on-surface border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="HomePage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-blue rounded-sm">
+        <span class="w-8 h-8 rounded bg-electric-blue flex items-center justify-center text-light-on-primary" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 17L10 11L4 5"></path>
+            <path d="M12 19H20"></path>
+          </svg>
+        </span>
+        <span class="font-display text-headline-sm tracking-tight" data-design-text-token="headline-sm">SPARKA INFOTECH</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="HomePage.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Home</a>
+        <a href="Solutions.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Solutions</a>
+        <a href="Services.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">Services</a>
+        <a href="AboutUs.html" class="nav-link font-label text-label-md opacity-85 hover:opacity-100 transition-opacity duration-state-change">About Us</a>
+        <a href="Contact.html" aria-current="page" class="nav-link font-label text-label-md opacity-100 border-b-2 border-electric-blue pb-1">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="Contact.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-electric-blue text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue">
+          <span data-design-text-token="label-md">Let&#39;s Talk</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant text-current transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-light-surface-container-lowest text-light-on-surface border-b border-light-outline-variant px-page-margin py-gutter-lg">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+        <a href="HomePage.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Home</a>
+        <a href="Solutions.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Solutions</a>
+        <a href="Services.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">Services</a>
+        <a href="AboutUs.html" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline-variant">About Us</a>
+        <a href="Contact.html" aria-current="page" class="mobile-nav-link font-label text-label-lg text-light-primary py-2">Contact</a>
+        <a href="Contact.html" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span>Let&#39;s Talk</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         SUB-HERO
+         =================================================================== -->
+    <section class="relative bg-dark-background text-dark-on-surface pt-36 pb-20 overflow-hidden">
+      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-page-margin">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <p class="font-mono text-mono-md text-dark-primary">START YOUR PROJECT</p>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-dark-on-surface text-balance">
+            Your Business Deserves Better Software.
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+            Tell us what you need. We&#39;ll build a solution around the way you work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECT BRIEF FORM & DIRECT CONTACT
+         =================================================================== -->
+    <section class="bg-light-background text-light-on-background py-20 lg:py-section">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+          <!-- Left: Contact Details & Discovery Expectations -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-primary">DIRECT CHANNELS</span>
+              <div class="flex flex-col gap-gutter-sm">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Email</span>
+                  <p class="font-headline text-headline-sm text-light-on-surface">hello@sparkainfotech.com</p>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Phone</span>
+                  <p class="font-headline text-headline-sm text-light-on-surface tabular-nums">+1 (555) 014-8920</p>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Hours</span>
+                  <p class="font-body text-body-md text-light-on-surface">Monday – Friday, 9:00 AM – 6:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-primary">WHAT HAPPENS NEXT</span>
+              <ul class="space-y-3 font-body text-body-md text-light-on-surface">
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-mono-sm text-light-primary pt-0.5">01</span>
+                  <span>Direct technical discovery call with our engineering lead.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-mono-sm text-light-primary pt-0.5">02</span>
+                  <span>Clear architecture scope and one-time project quote.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-mono-sm text-light-primary pt-0.5">03</span>
+                  <span>Milestone-driven build with staging previews.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Project Brief Form -->
+          <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl">
+            <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Start Your Project</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-6">
+              Share your workflow requirements and we will respond within one business day.
+            </p>
+
+            <form id="contact-form" onsubmit="submitContactForm(event)" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="contact-name" class="block font-label text-label-md text-light-on-surface mb-1.5">Your Name</label>
+                  <input id="contact-name" type="text" required placeholder="Alex Morgan" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div>
+                  <label for="contact-email" class="block font-label text-label-md text-light-on-surface mb-1.5">Work Email</label>
+                  <input id="contact-email" type="email" required placeholder="alex@company.com" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="contact-company" class="block font-label text-label-md text-light-on-surface mb-1.5">Company Name</label>
+                  <input id="contact-company" type="text" placeholder="Your organization" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div>
+                  <label for="contact-solution" class="block font-label text-label-md text-light-on-surface mb-1.5">Primary Focus</label>
+                  <select id="contact-solution" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option>Custom Management Software</option>
+                    <option>Inventory &amp; Stock Management</option>
+                    <option>Billing &amp; Business Management</option>
+                    <option>Desktop Application</option>
+                    <option>Business Automation</option>
+                    <option>Custom Web Application</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-brief" class="block font-label text-label-md text-light-on-surface mb-1.5">Project Requirements</label>
+                <textarea id="contact-brief" rows="4" required placeholder="Describe your current workflows, pain points, and what you want the software to handle..." class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                  <span>Start Your Project</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="contact-success" hidden class="p-gutter-xl rounded bg-light-surface-container-low border border-light-outline-variant text-center">
+              <span class="material-symbols-outlined text-success text-headline-lg mb-2" aria-hidden="true">check_circle</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface mb-1">Project Brief Received</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Thank you. Our engineering team will review your requirements and reach out within one business day.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       SHARED FOOTER
+       =================================================================== -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface py-16">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-12 border-b border-dark-outline-variant">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <a href="HomePage.html" class="inline-flex items-center gap-gutter-sm self-start">
+            <span class="w-7 h-7 rounded bg-electric-blue flex items-center justify-center text-light-on-primary" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M4 17L10 11L4 5"></path>
+                <path d="M12 19H20"></path>
+              </svg>
+            </span>
+            <span class="font-display text-headline-sm text-dark-on-surface">SPARKA INFOTECH</span>
+          </a>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-sm text-pretty">
+            Custom business management software, desktop applications, and automated operational systems engineered around the way your company works.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">NAVIGATION</h3>
+          <a href="HomePage.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Home</a>
+          <a href="Solutions.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Solutions</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Services</a>
+          <a href="AboutUs.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">About Us</a>
+          <a href="Contact.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Contact</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">SERVICES</h3>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Custom Software Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Website Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Desktop Application Development</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">Business Process Automation</a>
+          <a href="Services.html" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">UI/UX Design &amp; Modernization</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-mono text-mono-sm text-dark-on-surface-variant mb-1">CONTACT</h3>
+          <p class="font-body text-body-md text-dark-on-surface">hello@sparkainfotech.com</p>
+          <p class="font-body text-body-md text-dark-on-surface-variant tabular-nums">+1 (555) 014-8920</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Mon–Fri · 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-dark-on-surface-variant">© 2026 SPARKA INFOTECH. All rights reserved.</p>
+        <p class="font-mono text-mono-sm text-dark-on-surface-variant">CUSTOM BUSINESS SOFTWARE &amp; DIGITAL SOLUTIONS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+
+      function updateHeaderOnScroll() {
+        if (window.scrollY > 40) {
+          header.classList.remove('bg-transparent', 'text-dark-on-surface', 'border-transparent');
+          header.classList.add('bg-light-surface-container-lowest/95', 'backdrop-blur-md', 'text-light-on-surface', 'border-light-outline-variant');
+        } else {
+          header.classList.add('bg-transparent', 'text-dark-on-surface', 'border-transparent');
+          header.classList.remove('bg-light-surface-container-lowest/95', 'backdrop-blur-md', 'text-light-on-surface', 'border-light-outline-variant');
+        }
+      }
+
+      window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+      updateHeaderOnScroll();
+
+      mobileBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.hasAttribute('hidden');
+        if (isHidden) {
+          mobileMenu.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          mobileIcon.textContent = 'close';
+        } else {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        }
+      });
+    })();
+
+    function submitContactForm(event) {
+      event.preventDefault();
+      document.getElementById('contact-form').setAttribute('hidden', '');
+      document.getElementById('contact-success').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>
