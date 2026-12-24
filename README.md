@@ -15,7 +15,8 @@ SPARKA-INFOTECH/
 │   ├── fonts/              # Local web fonts and font licences
 │   ├── logo.jpeg
 │   ├── main.js
-│   └── styles.css
+│   ├── desktop.css         # PC and tablet design
+│   └── phone.css           # Phone design
 ├── previews/               # Desktop and mobile page previews
 ├── src/
 │   └── build.py            # Source generator for all five HTML pages
@@ -49,6 +50,10 @@ The build script writes the generated pages directly into the repository root, w
 6. Wait for GitHub Pages to finish deploying. The site URL will be shown in the Pages settings.
 
 Make sure `index.html` remains in the repository root.
+
+## Phone and PC designs
+
+Screens below 768px (and phones held sideways) load `assets/phone.css`; everything else loads `assets/desktop.css`. The two files are independent, so a change to one does not affect the other. A change meant for both must be made in both.
 
 ## Contact form
 

@@ -70,7 +70,7 @@ def hero(eyebrow, title, text, extra=""):
 
 def steps(cls="aquabg"):
     cards = "".join(f'<article class="card reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></article>' for i, (t, d) in enumerate(STEPS, 1))
-    return f'<section class="{cls}"><div class="wrap">{head_block("How we work", "From first conversation to handover")}<div class="grid four">{cards}</div></div></section>'
+    return f'<section class="{cls}"><div class="wrap">{head_block("How we work", "From first conversation to handover")}<div class="grid four timeline">{cards}</div></div></section>'
 
 def cta():
     return f'''<section class="dark"><div class="blob a"></div><div class="wrap reveal" style="position:relative"><h2>Tell us how your business works.</h2>
@@ -80,10 +80,10 @@ def cta():
 def product_cards():
     cards = "".join(f'''<article class="card reveal">{ICONS[p["icon"]]}<span class="badge">In Development</span><h3>{p["name"]}</h3><p>{p["purpose"]}</p>
 <a class="more" href="solutions.html#{p["id"]}">See planned features →</a><div class="btns"><a class="btn" href="contact.html?interest={p["key"]}">Register Interest</a></div></article>''' for p in PRODUCTS)
-    return f'<div class="grid">{cards}</div>'
+    return f'<div class="grid swipe">{cards}</div>'
 
 def service_cards():
-    return '<div class="grid">' + "".join(f'<article class="card reveal">{ICONS[i]}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in SERVICES) + '</div>'
+    return '<div class="grid rows">' + "".join(f'<article class="card reveal">{ICONS[i]}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in SERVICES) + '</div>'
 
 def art(p):
     """Abstract concept drawings. Deliberately free of numbers and real interface text."""
@@ -193,7 +193,20 @@ PAGES = {
   "contact.html": (f"Contact Us | {NAME}", "Contact SPARKA INFOTECH by form, phone, email or WhatsApp. Monday to Saturday, 9 AM to 6 PM IST.", contact),
 }
 
+# Which stylesheet a device gets. The two queries are exact opposites.
+PHONE_MQ = "screen and (max-width: 767px), screen and (max-height: 500px) and (pointer: coarse)"
+DESKTOP_MQ = "screen and (min-width: 767.02px) and (min-height: 500.02px), screen and (min-width: 767.02px) and (pointer: fine), screen and (min-width: 767.02px) and (pointer: none), print"
+
+TAB_ICONS = {
+    "index.html": icon('<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'),
+    "solutions.html": icon('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    "services.html": ICONS["code"],
+    "about.html": icon('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>'),
+    "contact.html": icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+}
+
 def layout(file, title, desc, body):
+    tabbar = "".join(f'<a href="{h}"{" aria-current=page" if h == file else ""}>{TAB_ICONS[h]}<span>{t}</span></a>' for h, t in NAV)
     links = "".join(f'<li><a href="{h}"{" aria-current=page" if h == file else ""}>{t}</a></li>' for h, t in NAV)
     foot_nav = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
     logo = f'<a class="logo" href="index.html" aria-label="{NAME} home"><img src="assets/logo.jpeg" width="1000" height="640" alt="{NAME}, Smart Management Software"></a>'
@@ -214,7 +227,8 @@ def layout(file, title, desc, body):
 <meta property="og:description" content="{desc.replace("&", "&amp;")}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/desktop.css" media="{DESKTOP_MQ}">
+<link rel="stylesheet" href="assets/phone.css" media="{PHONE_MQ}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/main.js" defer></script>
 <script type="application/ld+json">{schema}</script>
@@ -234,6 +248,7 @@ def layout(file, title, desc, body):
 <div><h2>Contact</h2><ul>{"".join(f'<li><a href="tel:{t}">{d}</a></li>' for d, t in PHONES)}<li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li>{HOURS}</li></ul></div>
 </div><p class="copy">© 2026 {NAME}. All rights reserved.</p></div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">WhatsApp us</a>
+<nav class="tabbar" aria-label="Phone">{tabbar}</nav>
 </body>
 </html>
 '''
