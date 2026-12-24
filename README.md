@@ -1,34 +1,61 @@
-# SPARKA INFOTECH website
+# SPARKA INFOTECH
 
-## Folders
-- `site/` — the website. Upload the **contents** of this folder to your web host.
-- `src/build.py` — page text and layout. Edit, then run `python3 src/build.py` to regenerate `site/*.html`.
-- `site/assets/` — styles, script, fonts and your logo (the original file, unchanged).
-- `previews/` — desktop and mobile screenshots.
+Company website for SPARKA INFOTECH.
 
-## Run it on your computer
-1. Extract the ZIP and open a terminal in the extracted folder.
-2. Run `python3 -m http.server 8000 -d site` (on Windows: `py -m http.server 8000 -d site`).
-3. Open http://localhost:8000
+## Repository structure
 
-Double-clicking `site/index.html` shows the pages, but test the form through the address above or your live site.
+```text
+SPARKA-INFOTECH/
+├── index.html              # GitHub Pages homepage
+├── about.html              # About page
+├── contact.html            # Contact and enquiry page
+├── services.html           # Services page
+├── solutions.html          # Software solutions page
+├── assets/
+│   ├── fonts/              # Local web fonts and font licences
+│   ├── logo.jpeg
+│   ├── main.js
+│   └── styles.css
+├── previews/               # Desktop and mobile page previews
+├── src/
+│   └── build.py            # Source generator for all five HTML pages
+├── .nojekyll
+├── .gitignore
+└── README.md
+```
 
-## Activate the enquiry form (required, once)
-1. Open the Contact page (preferably on the live website) and submit a test enquiry.
-2. The first attempt shows "could not be sent". This is expected before activation.
-3. In sparkainfotech@gmail.com (check Spam too), open the FormSubmit email and click the activation link.
-4. Submit again. You should see the success message and receive the enquiry.
-5. If you later move to a new domain, test again and activate again if asked.
+## Run locally
 
-Spam protection: a hidden trap field and a minimum fill time. These stop only simple bots.
-The activation email may give you a random code to use in place of your address. To hide the address from the form,
-replace it in `ENDPOINT` (`site/assets/main.js`) and in the form `action` (`src/build.py`).
-The email address still appears on the site as a contact detail.
+This is a static website. No Node.js or package installation is required.
 
-## When the domain is final
-Add canonical links, `og:url`, an `og:image`, `sitemap.xml` and `robots.txt`. These need full addresses, so they are left out for now.
+1. Download or clone this repository.
+2. Open `index.html` in a browser.
 
-## Still to add
-- Surya Anand's photo
-- Real product screenshots
-- Product pricing, maintenance terms and availability (change "In Development" in `src/build.py`)
+To regenerate the five HTML pages from `src/build.py`, run:
+
+```bash
+python src/build.py
+```
+
+The build script writes the generated pages directly into the repository root, which is compatible with GitHub Pages.
+
+## Publish with GitHub Pages
+
+1. Push the contents of this project to the **root** of your GitHub repository.
+2. Open the repository on GitHub.
+3. Go to **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Select branch **main** and folder **/(root)**, then save.
+6. Wait for GitHub Pages to finish deploying. The site URL will be shown in the Pages settings.
+
+Make sure `index.html` remains in the repository root.
+
+## Contact form
+
+The contact form uses FormSubmit's AJAX endpoint and provides a WhatsApp fallback. The first submission may require confirming the activation email sent by FormSubmit to `sparkainfotech@gmail.com`.
+
+## Notes
+
+- This is a static frontend; no private API keys or server environment variables are required for the site itself.
+- Keep the `assets/` folder alongside the HTML files so styles, scripts, fonts, and the logo load correctly.
+- Desktop/mobile reference screenshots are stored in `previews/`.

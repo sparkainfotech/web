@@ -1,15 +1,15 @@
-"""Generates the five HTML pages into ../site. Edit content here, then run: python3 src/build.py"""
+"""Generates the GitHub Pages site in the repository root. Edit content here, then run: python src/build.py"""
 import json
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent.parent / "site"
+SITE = Path(__file__).resolve().parent.parent
 NAME = "SPARKA INFOTECH"
 EMAIL = "sparkainfotech@gmail.com"
 PHONES = [("+91 72768 07797", "+917276807797"), ("+91 76665 86770", "+917666586770")]
 WA = "https://wa.me/918007607797?text=Hello%20SPARKA%20INFOTECH%2C%20I%20would%20like%20to%20enquire%20about%20your%20software."
 HOURS = "Monday – Saturday, 9:00 AM – 6:00 PM IST"
-NAV = [("HomePage.html", "Home"), ("Solutions.html", "Solutions"), ("Services.html", "Services"),
-       ("AboutUs.html", "About"), ("Contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("solutions.html", "Solutions"), ("services.html", "Services"),
+       ("about.html", "About"), ("contact.html", "Contact")]
 
 def icon(paths):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
@@ -75,11 +75,11 @@ def steps(cls="aquabg"):
 def cta():
     return f'''<section class="dark"><div class="blob a"></div><div class="wrap reveal" style="position:relative"><h2>Tell us how your business works.</h2>
 <p class="lead">Register interest in one of our products, or discuss software built for you. We welcome enquiries from India and abroad.</p>
-<div class="btns"><a class="btn aqua" href="Contact.html">Send an enquiry</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div></section>'''
+<div class="btns"><a class="btn aqua" href="contact.html">Send an enquiry</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div></section>'''
 
 def product_cards():
     cards = "".join(f'''<article class="card reveal">{ICONS[p["icon"]]}<span class="badge">In Development</span><h3>{p["name"]}</h3><p>{p["purpose"]}</p>
-<a class="more" href="Solutions.html#{p["id"]}">See planned features →</a><div class="btns"><a class="btn" href="Contact.html?interest={p["key"]}">Register Interest</a></div></article>''' for p in PRODUCTS)
+<a class="more" href="solutions.html#{p["id"]}">See planned features →</a><div class="btns"><a class="btn" href="contact.html?interest={p["key"]}">Register Interest</a></div></article>''' for p in PRODUCTS)
     return f'<div class="grid">{cards}</div>'
 
 def service_cards():
@@ -116,22 +116,22 @@ def product_sections():
 <h3>What it is designed to help with</h3><ul class="benefits">{"".join(f"<li>{b}</li>" for b in p["benefits"])}</ul>
 <h3>Planned features</h3><ul class="features">{"".join(f"<li>{f}</li>" for f in p["features"])}</ul>
 <p style="margin-top:16px" class="small">{p["platform"]}</p>
-<div class="btns"><a class="btn" href="Contact.html?interest={p["key"]}">Register Interest</a></div></div>
+<div class="btns"><a class="btn" href="contact.html?interest={p["key"]}">Register Interest</a></div></div>
 <div class="visual reveal">{art(p)}<div class="shot"><strong>Screenshot placeholder</strong><br>Real screens of the {p["name"]} will be added here.</div></div></div></section>'''
     return out
 
 def home():
-    chips = "".join(f'<a class="chip" href="Solutions.html#{p["id"]}">{ICONS[p["icon"]]}<span><strong>{p["name"]}</strong><span class="small">In Development</span></span></a>' for p in PRODUCTS)
+    chips = "".join(f'<a class="chip" href="solutions.html#{p["id"]}">{ICONS[p["icon"]]}<span><strong>{p["name"]}</strong><span class="small">In Development</span></span></a>' for p in PRODUCTS)
     words = "".join(f"<span>{w} ✦</span>" for w in ["Custom software", "Billing", "Lodge management", "Automation", "Desktop applications", "Websites", "UI/UX design", "Modernization"])
     return f'''<section class="dark hero"><div class="blob a"></div><div class="blob b"></div><div class="wrap split" style="position:relative">
 <div><span class="eyebrow">Software for small and medium businesses</span><h1>Software That Works <em>The Way Your Business Does.</em></h1>
 <p class="lead" style="margin-top:20px">SPARKA INFOTECH is building its own management and billing products, and develops custom software for businesses in India and around the world.</p>
-<div class="btns"><a class="btn aqua" href="Solutions.html">Explore our products</a><a class="btn ghost" href="Contact.html">Start a project</a></div></div>
+<div class="btns"><a class="btn aqua" href="solutions.html">Explore our products</a><a class="btn ghost" href="contact.html">Start a project</a></div></div>
 <div class="stack">{chips}</div></div></section>
 <div class="ticker" aria-hidden="true"><div>{words*4}</div></div>
 <section class="cream"><div class="wrap">{head_block("Two ways to work with us", "Our own products, or software made for you")}<div class="grid two">
-<article class="card reveal">{ICONS["bill"]}<h3>Ready-made software</h3><p>Products for lodges, hotels, food businesses and grocery stores. All three are currently in development, and you can register your interest today.</p><a class="more" href="Solutions.html">View products →</a></article>
-<article class="card reveal">{ICONS["code"]}<h3>Custom development</h3><p>When your work does not fit a standard product, we design software around your processes. Scope and pricing are discussed clearly for each project.</p><a class="more" href="Services.html">View services →</a></article></div></div></section>
+<article class="card reveal">{ICONS["bill"]}<h3>Ready-made software</h3><p>Products for lodges, hotels, food businesses and grocery stores. All three are currently in development, and you can register your interest today.</p><a class="more" href="solutions.html">View products →</a></article>
+<article class="card reveal">{ICONS["code"]}<h3>Custom development</h3><p>When your work does not fit a standard product, we design software around your processes. Scope and pricing are discussed clearly for each project.</p><a class="more" href="services.html">View services →</a></article></div></div></section>
 <section class="tint"><div class="wrap">{head_block("Our products", "Built for everyday business", "Planned features are listed for each. None of these products is on sale yet.")}{product_cards()}</div></section>
 <section class="dark"><div class="wrap">{head_block("Services", "What we can build with you")}{service_cards()}</div></section>
 {steps()}{cta()}'''
@@ -141,9 +141,9 @@ def solutions():
     return hero("Solutions", "Three products, made for daily work.", "Each product below is <strong>In Development</strong>. The features listed are planned and may change before release.", f'<div class="tabs">{tabs}</div>') + product_sections() + cta()
 
 def services():
-    return (hero("Services", "Software, websites and design.", "Six services for businesses that want their tools to match the way they work.", '<div class="btns"><a class="btn aqua" href="Contact.html?interest=custom">Discuss your requirements</a></div>')
+    return (hero("Services", "Software, websites and design.", "Six services for businesses that want their tools to match the way they work.", '<div class="btns"><a class="btn aqua" href="contact.html?interest=custom">Discuss your requirements</a></div>')
             + f'<section class="tint"><div class="wrap">{head_block("What we do", "Our services")}{service_cards()}</div></section>' + steps("dark")
-            + f'''<section class="aquabg"><div class="wrap reveal">{head_block("Pricing", "Clear terms before work begins", "Custom work is priced according to its scope. Product pricing and maintenance terms are being finalised and will be shared for each product. Ask us what is included before you decide.")}<a class="btn" href="Contact.html">Ask about pricing</a></div></section>''' + cta())
+            + f'''<section class="aquabg"><div class="wrap reveal">{head_block("Pricing", "Clear terms before work begins", "Custom work is priced according to its scope. Product pricing and maintenance terms are being finalised and will be shared for each product. Ask us what is included before you decide.")}<a class="btn" href="contact.html">Ask about pricing</a></div></section>''' + cta())
 
 def about():
     values = [("flow", "Start with the workflow", "We look at how work is done before deciding what the software should do."),
@@ -186,17 +186,17 @@ def contact():
             + f'<section class="tint"><div class="wrap split" style="align-items:start">{form}{info}</div></section>')
 
 PAGES = {
-  "HomePage.html": (f"{NAME} | Custom Software & Business Management Solutions", "SPARKA INFOTECH develops custom software and is building lodge management, hotel billing and grocery billing products for businesses in India and abroad.", home),
-  "Solutions.html": (f"Lodge, Hotel & Grocery Billing Software | {NAME}", "Planned features of our Lodge Management System, Hotel Billing Software and Grocery Billing Software, all currently in development.", solutions),
-  "Services.html": (f"Software Development Services | {NAME}", "Custom software, websites, desktop applications, automation, UI/UX design and software modernization for small and medium businesses.", services),
-  "AboutUs.html": (f"About Us | {NAME}", "About SPARKA INFOTECH and Founder & CEO Surya Anand: practical software for small and medium businesses.", about),
-  "Contact.html": (f"Contact Us | {NAME}", "Contact SPARKA INFOTECH by form, phone, email or WhatsApp. Monday to Saturday, 9 AM to 6 PM IST.", contact),
+  "index.html": (f"{NAME} | Custom Software & Business Management Solutions", "SPARKA INFOTECH develops custom software and is building lodge management, hotel billing and grocery billing products for businesses in India and abroad.", home),
+  "solutions.html": (f"Lodge, Hotel & Grocery Billing Software | {NAME}", "Planned features of our Lodge Management System, Hotel Billing Software and Grocery Billing Software, all currently in development.", solutions),
+  "services.html": (f"Software Development Services | {NAME}", "Custom software, websites, desktop applications, automation, UI/UX design and software modernization for small and medium businesses.", services),
+  "about.html": (f"About Us | {NAME}", "About SPARKA INFOTECH and Founder & CEO Surya Anand: practical software for small and medium businesses.", about),
+  "contact.html": (f"Contact Us | {NAME}", "Contact SPARKA INFOTECH by form, phone, email or WhatsApp. Monday to Saturday, 9 AM to 6 PM IST.", contact),
 }
 
 def layout(file, title, desc, body):
     links = "".join(f'<li><a href="{h}"{" aria-current=page" if h == file else ""}>{t}</a></li>' for h, t in NAV)
     foot_nav = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
-    logo = f'<a class="logo" href="HomePage.html" aria-label="{NAME} home"><img src="assets/logo.jpeg" width="1000" height="640" alt="{NAME}, Smart Management Software"></a>'
+    logo = f'<a class="logo" href="index.html" aria-label="{NAME} home"><img src="assets/logo.jpeg" width="1000" height="640" alt="{NAME}, Smart Management Software"></a>'
     schema = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": NAME, "email": EMAIL,
         "founder": {"@type": "Person", "name": "Surya Anand"},
         "contactPoint": [{"@type": "ContactPoint", "telephone": t, "contactType": "sales"} for _, t in PHONES]})
@@ -230,7 +230,7 @@ def layout(file, title, desc, body):
 <footer><div class="wrap"><div class="cols">
 <div>{logo}<p style="margin-top:14px">Software That Works The Way Your Business Does.</p></div>
 <div><h2>Pages</h2><ul>{foot_nav}</ul></div>
-<div><h2>Products</h2><ul>{"".join(f'<li><a href="Solutions.html#{p["id"]}">{p["name"]}</a></li>' for p in PRODUCTS)}</ul></div>
+<div><h2>Products</h2><ul>{"".join(f'<li><a href="solutions.html#{p["id"]}">{p["name"]}</a></li>' for p in PRODUCTS)}</ul></div>
 <div><h2>Contact</h2><ul>{"".join(f'<li><a href="tel:{t}">{d}</a></li>' for d, t in PHONES)}<li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li>{HOURS}</li></ul></div>
 </div><p class="copy">© 2026 {NAME}. All rights reserved.</p></div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">WhatsApp us</a>
@@ -240,9 +240,4 @@ def layout(file, title, desc, body):
 
 for file, (title, desc, render) in PAGES.items():
     (SITE / file).write_text(layout(file, title, desc, render()), encoding="utf-8")
-(SITE / "index.html").write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=HomePage.html"><title>{NAME}</title></head>
-<body><p>Opening {NAME}… <a href="HomePage.html">Click here if you are not redirected.</a></p></body></html>
-''', encoding="utf-8")
-print("Built", len(PAGES) + 1, "pages")
+print("Built", len(PAGES), "pages")
