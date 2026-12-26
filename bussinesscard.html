@@ -2,901 +2,398 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0A1937">
-
-<title>SPARKA INFOTECH | Digital Business Card</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-:root {
-    --navy: #0A1937;
-    --navy-light: #102954;
-    --gold: #D4AF37;
-    --gold-light: #E8CB78;
-    --white: #FFFFFF;
-    --text: #172747;
-    --muted: #69758A;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at top left, #dce2ec, transparent 40%),
-        #edf0f5;
-    font-family: 'DM Sans', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 15px;
-    color: var(--text);
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font-family: inherit;
-}
-
-/* MAIN CARD */
-
-.business-card {
-    width: 100%;
-    max-width: 460px;
-    background: var(--white);
-    border: 1px solid var(--gold);
-    border-radius: 24px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 25px 65px rgba(10,25,55,0.17);
-}
-
-/* HEADER */
-
-.hero {
-    min-height: 260px;
-    background: var(--navy);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding: 35px 20px;
-}
-
-.hero::before,
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border: 1px solid rgba(212,175,55,0.5);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.hero::before {
-    top: -245px;
-    right: -110px;
-    box-shadow:
-        0 0 0 12px rgba(212,175,55,0.04),
-        0 0 0 25px rgba(212,175,55,0.04);
-}
-
-.hero::after {
-    bottom: -260px;
-    left: -125px;
-    box-shadow:
-        0 0 0 12px rgba(212,175,55,0.04),
-        0 0 0 25px rgba(212,175,55,0.04);
-}
-
-.hero-lines {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.hero-lines svg {
-    height: 100%;
-    width: 100%;
-}
-
-.brand {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: var(--white);
-}
-
-.brand-logo {
-    width: 90px;
-    height: 90px;
-    margin: 0 auto 12px;
-}
-
-.brand-logo svg {
-    width: 100%;
-    height: 100%;
-}
-
-.brand-name {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.brand-subtitle {
-    color: var(--gold-light);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 7px;
-    padding-left: 7px;
-    margin-top: 4px;
-}
-
-.brand-line {
-    width: 190px;
-    height: 1px;
-    margin: 15px auto;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
-.brand-tagline {
-    color: #dce3ef;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-/* GOLD DIVIDER */
-
-.gold-divider {
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--navy),
-        var(--gold),
-        var(--navy)
-    );
-}
-
-/* CONTENT */
-
-.content {
-    padding: 30px 24px;
-    background:
-        radial-gradient(circle at 100% 0%, rgba(212,175,55,0.05), transparent 30%),
-        var(--white);
-}
-
-/* SECTION HEADINGS */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.section-heading::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold), transparent);
-}
-
-/* CONTACT DETAILS */
-
-.contact-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.contact-icon {
-    width: 47px;
-    height: 47px;
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: var(--navy);
-    border: 2px solid rgba(212,175,55,0.5);
-    color: var(--white);
-    font-size: 17px;
-    box-shadow: 0 4px 12px rgba(10,25,55,0.12);
-}
-
-.contact-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.contact-label {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-    margin-bottom: 3px;
-}
-
-.contact-value {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.contact-value a:hover {
-    color: #a77e17;
-}
-
-/* SERVICES */
-
-.services-section {
-    margin-top: 28px;
-    padding-top: 23px;
-    border-top: 1px solid rgba(212,175,55,0.45);
-}
-
-.services {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-}
-
-.service {
-    padding: 21px 10px;
-    background: #f8f9fb;
-    border: 1px solid rgba(212,175,55,0.55);
-    border-radius: 14px;
-    text-align: center;
-    transition: 0.3s ease;
-}
-
-.service:hover {
-    background: var(--navy);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(10,25,55,0.15);
-}
-
-.service i {
-    font-size: 27px;
-    color: #b18b26;
-    margin-bottom: 12px;
-}
-
-.service h3 {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.5;
-}
-
-.service:hover i {
-    color: var(--gold-light);
-}
-
-.service:hover h3 {
-    color: var(--white);
-}
-
-/* PRIMARY BUTTONS */
-
-.primary-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 27px;
-}
-
-.primary-btn {
-    min-height: 53px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    background: linear-gradient(135deg, #E8CB78, #D4AF37);
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 800;
-    box-shadow: 0 5px 15px rgba(212,175,55,0.2);
-    transition: 0.3s ease;
-}
-
-.primary-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 20px rgba(212,175,55,0.35);
-}
-
-/* SOCIAL LINKS */
-
-.social-section {
-    margin-top: 29px;
-    padding-top: 23px;
-    border-top: 1px solid rgba(212,175,55,0.4);
-}
-
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-}
-
-.social-link {
-    width: 45px;
-    height: 45px;
-    border: 1px solid rgba(212,175,55,0.65);
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--white);
-    color: var(--navy);
-    font-size: 18px;
-    transition: 0.3s ease;
-}
-
-.social-link:hover {
-    background: var(--navy);
-    color: var(--gold);
-    transform: translateY(-4px);
-    border-color: var(--navy);
-}
-
-/* SAVE AND SHARE */
-
-.bottom-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 26px;
-}
-
-.secondary-btn {
-    height: 48px;
-    border: 1px solid var(--navy);
-    border-radius: 10px;
-    background: transparent;
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.secondary-btn i {
-    color: #b18b26;
-    margin-right: 6px;
-}
-
-.secondary-btn:hover {
-    background: var(--navy);
-    color: var(--white);
-}
-
-.secondary-btn:hover i {
-    color: var(--gold);
-}
-
-/* FOOTER */
-
-.footer {
-    padding: 21px 12px;
-    text-align: center;
-    background: var(--navy);
-    color: #dce3ef;
-    font-size: 10px;
-    letter-spacing: 2px;
-    line-height: 1.8;
-}
-
-.footer strong {
-    color: var(--gold);
-    font-size: 12px;
-}
-
-/* TOAST */
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translate(-50%, 20px);
-    background: var(--navy);
-    border: 1px solid var(--gold);
-    color: var(--white);
-    padding: 13px 22px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.3s;
-    z-index: 100;
-    white-space: nowrap;
-}
-
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 380px) {
-    body {
-        padding: 15px 10px;
-    }
-
-    .hero {
-        min-height: 235px;
-    }
-
-    .brand-name {
-        font-size: 28px;
-    }
-
-    .brand-logo {
-        width: 78px;
-        height: 78px;
-    }
-
-    .content {
-        padding: 24px 17px;
-    }
-
-    .contact-value {
-        font-size: 12px;
-    }
-
-    .primary-btn {
-        font-size: 11px;
-    }
-}
-
-@media(min-width: 700px) {
-    body {
-        padding: 45px 20px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A1937">
+    <title>SPARKA INFOTECH | Digital Business Card</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, #050d20, #10264c, #071329);
+            color: white;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 430px;
+            background: #0A1937;
+            border: 1px solid rgba(212,175,55,0.5);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            text-align: center;
+            padding: 38px 22px 30px;
+            background: linear-gradient(145deg, #10264c, #0A1937);
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .logo {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 17px;
+            border: 2px solid #D4AF37;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #E8CB78;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: #071329;
+        }
+
+        h1 {
+            font-size: 27px;
+            letter-spacing: 2px;
+            color: #E8CB78;
+        }
+
+        .tagline {
+            margin-top: 9px;
+            font-size: 14px;
+            color: #d4d9e5;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 27px 25px;
+        }
+
+        .section-title {
+            color: #E8CB78;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .service {
+            padding: 15px 10px;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,0.25);
+            border-radius: 12px;
+            color: #f1e5bc;
+            font-size: 13px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 27px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            transition: 0.25s;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item:hover {
+            border-color: #D4AF37;
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(212,175,55,0.15);
+            color: #E8CB78;
+            font-size: 18px;
+        }
+
+        .contact-label {
+            display: block;
+            color: #aebbd1;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 13px;
+        }
+
+        .social-title {
+            margin-bottom: 14px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #E8CB78;
+            background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 13px;
+            font-size: 19px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .social-link:hover {
+            background: #D4AF37;
+            color: #0A1937;
+            transform: translateY(-3px);
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.25s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #E8CB78, #C49A27);
+            color: #0A1937;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: #E8CB78;
+            border: 1px solid #D4AF37;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 17px;
+            color: #8795ae;
+            font-size: 11px;
+            border-top: 1px solid rgba(212,175,55,0.2);
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #E8CB78;
+            color: #0A1937;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        #toast.show {
+            opacity: 1;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="business-card">
+    <main class="card">
 
-    <!-- COMPANY HEADER -->
+        <header class="header">
+            <div class="logo">SI</div>
+            <h1>SPARKA INFOTECH</h1>
+            <p class="tagline">Smart Management Software</p>
+        </header>
 
-    <header class="hero">
+        <section class="content">
 
-        <div class="hero-lines">
-            <svg viewBox="0 0 460 260" preserveAspectRatio="none">
-                <path d="M270 -40 C330 60 365 90 490 125"
-                    stroke="#D4AF37" stroke-width="1.2" fill="none" opacity=".7"/>
+            <h2 class="section-title">Our Services</h2>
 
-                <path d="M280 -45 C340 65 390 100 500 135"
-                    stroke="#D4AF37" stroke-width=".7" fill="none" opacity=".4"/>
-
-                <path d="M-50 200 C60 280 120 270 220 300"
-                    stroke="#D4AF37" stroke-width="1" fill="none" opacity=".6"/>
-
-                <path d="M-50 215 C65 290 125 285 225 310"
-                    stroke="#D4AF37" stroke-width=".7" fill="none" opacity=".4"/>
-            </svg>
-        </div>
-
-        <div class="brand">
-
-            <div class="brand-logo">
-                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-
-                    <circle cx="60" cy="60" r="52"
-                        fill="none"
-                        stroke="#FFFFFF"
-                        stroke-width="8"
-                        stroke-dasharray="275 52"
-                        transform="rotate(-45 60 60)"
-                        stroke-linecap="round"/>
-
-                    <circle cx="60" cy="60" r="34"
-                        fill="none"
-                        stroke="#D4AF37"
-                        stroke-width="3"/>
-
-                    <circle cx="60" cy="60" r="23"
-                        fill="#D4AF37"/>
-
-                    <circle cx="96" cy="25" r="9"
-                        fill="#D4AF37"/>
-
-                </svg>
+            <div class="services">
+                <div class="service">Management Software</div>
+                <div class="service">Web Services</div>
             </div>
 
-            <h1 class="brand-name">SPARKA</h1>
-
-            <div class="brand-subtitle">INFOTECH</div>
-
-            <div class="brand-line"></div>
-
-            <p class="brand-tagline">
-                Smart Management Software
-            </p>
-
-        </div>
-
-    </header>
-
-    <div class="gold-divider"></div>
-
-    <main class="content">
-
-        <!-- CONTACT INFORMATION -->
-
-        <section>
-
-            <h2 class="section-heading">
-                Contact Information
-            </h2>
+            <h2 class="section-title">Contact Information</h2>
 
             <div class="contact-list">
 
-                <!-- PHONE -->
-
-                <div class="contact-item">
-
-                    <div class="contact-icon">
-                        <i class="fa-solid fa-phone"></i>
-                    </div>
-
-                    <div class="contact-info">
-
+                <a class="contact-item" href="tel:7276807797">
+                    <span class="contact-icon">☎</span>
+                    <span>
                         <span class="contact-label">Phone</span>
+                        <span class="contact-value">7276807797</span>
+                    </span>
+                </a>
 
-                        <div class="contact-value">
-                            <a href="tel:+917276807797">7276807797</a>
-                            /
-                            <a href="tel:+917666586770">7666586770</a>
-                        </div>
+                <a class="contact-item" href="tel:7666586770">
+                    <span class="contact-icon">☎</span>
+                    <span>
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">7666586770</span>
+                    </span>
+                </a>
 
-                    </div>
-
-                </div>
-
-                <!-- WHATSAPP -->
-
-                <div class="contact-item">
-
-                    <div class="contact-icon">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-
-                    <div class="contact-info">
-
+                <a class="contact-item" href="https://wa.me/918007607797" target="_blank" rel="noopener">
+                    <span class="contact-icon">◉</span>
+                    <span>
                         <span class="contact-label">WhatsApp</span>
+                        <span class="contact-value">8007607797</span>
+                    </span>
+                </a>
 
-                        <div class="contact-value">
-                            <a href="https://wa.me/918007607797">
-                                8007607797
-                            </a>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- WEBSITE -->
-
-                <div class="contact-item">
-
-                    <div class="contact-icon">
-                        <i class="fa-solid fa-globe"></i>
-                    </div>
-
-                    <div class="contact-info">
-
-                        <span class="contact-label">Website</span>
-
-                        <div class="contact-value">
-                            <a href="https://sparkainfotech.github.io/web"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                sparkainfotech.github.io/web
-                            </a>
-                        </div>
-
-                    </div>
-
-                </div>
+                <a class="contact-item" href="mailto:sparkainfotech@gmail.com">
+                    <span class="contact-icon">✉</span>
+                    <span>
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">sparkainfotech@gmail.com</span>
+                    </span>
+                </a>
 
             </div>
 
-        </section>
+            <h2 class="section-title social-title">Connect With Us</h2>
 
-        <!-- SERVICES -->
-
-        <section class="services-section">
-
-            <h2 class="section-heading">
-                Our Services
-            </h2>
-
-            <div class="services">
-
-                <div class="service">
-                    <i class="fa-solid fa-laptop-code"></i>
-                    <h3>Management Softwares</h3>
-                </div>
-
-                <div class="service">
-                    <i class="fa-solid fa-globe"></i>
-                    <h3>Web Services</h3>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CALL AND WHATSAPP BUTTONS -->
-
-        <div class="primary-actions">
-
-            <a class="primary-btn" href="tel:+917276807797">
-                <i class="fa-solid fa-phone"></i>
-                Call Now
-            </a>
-
-            <a class="primary-btn"
-               href="https://wa.me/918007607797?text=Hello%20Sparka%20Infotech%2C%20I%20want%20details"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <i class="fa-brands fa-whatsapp"></i>
-                WhatsApp
-
-            </a>
-
-        </div>
-
-        <!-- SOCIAL MEDIA LINKS -->
-
-        <section class="social-section">
-
-            <h2 class="section-heading">
-                Connect With Us
-            </h2>
-
-            <div class="social-links">
+            <div class="socials">
 
                 <a class="social-link"
                    href="https://www.instagram.com/sparka.infotech?dmpr=a25kczJpbDdvNGNy"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Instagram">
-
-                    <i class="fa-brands fa-instagram"></i>
-
-                </a>
+                   target="_blank" rel="noopener" aria-label="Instagram">◎</a>
 
                 <a class="social-link"
                    href="https://www.facebook.com/profile.php?id=61598169413527"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Facebook">
-
-                    <i class="fa-brands fa-facebook-f"></i>
-
-                </a>
-
-                <a class="social-link"
-                   href="mailto:sparkainfotech@gmail.com"
-                   aria-label="Email">
-
-                    <i class="fa-solid fa-envelope"></i>
-
-                </a>
-
-                <!-- MAIN WEBSITE -->
+                   target="_blank" rel="noopener" aria-label="Facebook">f</a>
 
                 <a class="social-link"
                    href="https://sparkainfotech.github.io/web"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Website">
+                   target="_blank" rel="noopener" aria-label="Website">⌘</a>
 
-                    <i class="fa-solid fa-globe"></i>
+            </div>
 
+            <div class="buttons">
+
+                <button type="button" class="btn primary-btn" onclick="shareCard()">
+                    Share Business Card
+                </button>
+
+                <a class="btn secondary-btn"
+                   href="https://sparkainfotech.github.io/web">
+                    Visit Our Website
                 </a>
 
             </div>
 
         </section>
 
-        <!-- SAVE CONTACT AND SHARE -->
-
-        <div class="bottom-actions">
-
-            <button class="secondary-btn" onclick="saveContact()">
-                <i class="fa-solid fa-address-card"></i>
-                Save Contact
-            </button>
-
-            <button class="secondary-btn" onclick="shareCard()">
-                <i class="fa-solid fa-share-nodes"></i>
-                Share Card
-            </button>
-
-        </div>
+        <footer>
+            © 2026 SPARKA INFOTECH. All Rights Reserved.
+        </footer>
 
     </main>
 
-    <!-- FOOTER -->
+    <div id="toast">Business card link copied!</div>
 
-    <footer class="footer">
+    <script>
+        // IMPORTANT: This must point to the actual business card file.
+        const BUSINESS_CARD_URL =
+            "https://sparkainfotech.github.io/web/bussinesscard.html";
 
-        <strong>SPARKA INFOTECH</strong>
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
 
-        <br>
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
 
-        SMART MANAGEMENT SOFTWARE
+        async function shareCard() {
 
-    </footer>
+            const shareData = {
+                title: "SPARKA INFOTECH - Smart Management Software",
+                text: "Connect with SPARKA INFOTECH!",
+                url: BUSINESS_CARD_URL
+            };
 
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-
-// WEBSITE URL
-const WEBSITE_URL =
-    "https://sparkainfotech.github.io/web";
-
-// DIGITAL BUSINESS CARD URL
-const BUSINESS_CARD_URL =
-    "https://sparkainfotech.github.io/web/bussinesscard.html";
-
-
-// TOAST MESSAGE
-
-function showToast(message) {
-
-    const toast = document.getElementById("toast");
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
-
-}
-
-
-// SAVE CONTACT AS VCF
-
-function saveContact() {
-
-    const vcard = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        "FN:SPARKA INFOTECH",
-        "ORG:SPARKA INFOTECH",
-        "TEL;TYPE=WORK,VOICE:+917276807797",
-        "TEL;TYPE=WORK,VOICE:+917666586770",
-        "TEL;TYPE=CELL:+918007607797",
-        "URL:" + WEBSITE_URL,
-        "NOTE:Smart Management Software - Management Softwares & Web Services",
-        "END:VCARD"
-    ].join("\r\n");
-
-    const blob = new Blob(
-        [vcard],
-        { type: "text/vcard;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "SPARKA-INFOTECH.vcf";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-    showToast("Contact downloaded successfully!");
-
-}
-
-
-// SHARE DIGITAL BUSINESS CARD
-
-async function shareCard() {
-
-    const shareData = {
-        title: "SPARKA INFOTECH - Digital Business Card",
-        text: "Connect with SPARKA INFOTECH | Smart Management Software",
-        url: BUSINESS_CARD_URL
-    };
-
-    if (navigator.share) {
-
-        try {
-
-            await navigator.share(shareData);
-
-        } catch (error) {
-
-            if (error.name !== "AbortError") {
-                showToast("Unable to share card.");
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        showToast("Unable to share card.");
+                    }
+                }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(BUSINESS_CARD_URL);
+                    showToast("Business card link copied!");
+                } catch (error) {
+                    const input = document.createElement("textarea");
+                    input.value = BUSINESS_CARD_URL;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand("copy");
+                    input.remove();
+                    showToast("Business card link copied!");
+                }
             }
-
         }
-
-    } else {
-
-        try {
-
-            await navigator.clipboard.writeText(BUSINESS_CARD_URL);
-
-            showToast("Business card link copied!");
-
-        } catch (error) {
-
-            const input = document.createElement("textarea");
-
-            input.value = BUSINESS_CARD_URL;
-
-            document.body.appendChild(input);
-            input.select();
-            document.execCommand("copy");
-            input.remove();
-
-            showToast("Business card link copied!");
-
-        }
-
-    }
-
-}
-
-</script>
+    </script>
 
 </body>
 </html>
