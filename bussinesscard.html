@@ -520,8 +520,6 @@ button {
 
         <div class="brand">
 
-            <!-- SPARKA LOGO -->
-
             <div class="brand-logo">
                 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 
@@ -565,7 +563,7 @@ button {
 
     <main class="content">
 
-        <!-- COMPANY CONTACT INFORMATION -->
+        <!-- CONTACT INFORMATION -->
 
         <section>
 
@@ -730,7 +728,7 @@ button {
 
                 </a>
 
-                <!-- WEB ICON: MAIN WEBSITE -->
+                <!-- MAIN WEBSITE -->
 
                 <a class="social-link"
                    href="https://sparkainfotech.github.io/web"
@@ -782,13 +780,14 @@ button {
 
 <script>
 
-// BUSINESS CARD URL
+// WEBSITE URL
+const WEBSITE_URL =
+    "https://sparkainfotech.github.io/web";
+
+// DIGITAL BUSINESS CARD URL
 const BUSINESS_CARD_URL =
     "https://sparkainfotech.github.io/web/bussinesscard.html";
 
-// MAIN WEBSITE URL
-const WEBSITE_URL =
-    "https://sparkainfotech.github.io/web";
 
 // TOAST MESSAGE
 
@@ -851,8 +850,8 @@ function saveContact() {
 async function shareCard() {
 
     const shareData = {
-        title: "SPARKA INFOTECH",
-        text: "SPARKA INFOTECH - Smart Management Software. Connect with us!",
+        title: "SPARKA INFOTECH - Digital Business Card",
+        text: "Connect with SPARKA INFOTECH | Smart Management Software",
         url: BUSINESS_CARD_URL
     };
 
@@ -874,15 +873,22 @@ async function shareCard() {
 
         try {
 
-            await navigator.clipboard.writeText(
-                "SPARKA INFOTECH\nSmart Management Software\n" + BUSINESS_CARD_URL
-            );
+            await navigator.clipboard.writeText(BUSINESS_CARD_URL);
 
             showToast("Business card link copied!");
 
         } catch (error) {
 
-            showToast("Sharing is not supported.");
+            const input = document.createElement("textarea");
+
+            input.value = BUSINESS_CARD_URL;
+
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand("copy");
+            input.remove();
+
+            showToast("Business card link copied!");
 
         }
 
