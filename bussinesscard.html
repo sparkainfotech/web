@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -490,7 +491,6 @@ button {
         padding: 45px 20px;
     }
 }
-
 </style>
 </head>
 
@@ -632,7 +632,7 @@ button {
                         <span class="contact-label">Website</span>
 
                         <div class="contact-value">
-                            <a href="https://sparkainfotech.github.io/web/bussinesscard.html"
+                            <a href="https://sparkainfotech.github.io/web"
                                target="_blank"
                                rel="noopener noreferrer">
                                 sparkainfotech.github.io/web
@@ -730,6 +730,8 @@ button {
 
                 </a>
 
+                <!-- WEB ICON: MAIN WEBSITE -->
+
                 <a class="social-link"
                    href="https://sparkainfotech.github.io/web"
                    target="_blank"
@@ -780,6 +782,14 @@ button {
 
 <script>
 
+// BUSINESS CARD URL
+const BUSINESS_CARD_URL =
+    "https://sparkainfotech.github.io/web/bussinesscard.html";
+
+// MAIN WEBSITE URL
+const WEBSITE_URL =
+    "https://sparkainfotech.github.io/web";
+
 // TOAST MESSAGE
 
 function showToast(message) {
@@ -808,7 +818,7 @@ function saveContact() {
         "TEL;TYPE=WORK,VOICE:+917276807797",
         "TEL;TYPE=WORK,VOICE:+917666586770",
         "TEL;TYPE=CELL:+918007607797",
-        "URL:https://sparkainfotech.github.io/web",
+        "URL:" + WEBSITE_URL,
         "NOTE:Smart Management Software - Management Softwares & Web Services",
         "END:VCARD"
     ].join("\r\n");
@@ -843,12 +853,13 @@ async function shareCard() {
     const shareData = {
         title: "SPARKA INFOTECH",
         text: "SPARKA INFOTECH - Smart Management Software. Connect with us!",
-        url: "https://sparkainfotech.github.io/web"
+        url: BUSINESS_CARD_URL
     };
 
     if (navigator.share) {
 
         try {
+
             await navigator.share(shareData);
 
         } catch (error) {
@@ -864,10 +875,10 @@ async function shareCard() {
         try {
 
             await navigator.clipboard.writeText(
-                "SPARKA INFOTECH\nSmart Management Software\nhttps://sparkainfotech.github.io/web"
+                "SPARKA INFOTECH\nSmart Management Software\n" + BUSINESS_CARD_URL
             );
 
-            showToast("Card link copied!");
+            showToast("Business card link copied!");
 
         } catch (error) {
 
